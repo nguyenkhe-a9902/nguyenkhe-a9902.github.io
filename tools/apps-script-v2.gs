@@ -1,6 +1,7 @@
 /**
  * LỚP A 1999–2002 — Bộ xử lý v2 (tách riêng, không đụng tới Lưu bút cũ)
  * Tính năng: Sổ điểm danh · Thả tim lưu bút · Cập nhật thông tin của tớ · Tìm lại bạn cũ
+ *            + Lưu bút (gửi / duyệt / xoá) — gộp vào đây từ 08/12/2026 vì bộ xử lý v1 đã mất
  *
  * CÀI ĐẶT (làm 1 lần):
  *  1. Tạo Google Sheet mới tên "LopA-Backend-2" → menu Tiện ích mở rộng → Apps Script.
@@ -19,6 +20,7 @@ const SHEETS = {
   Tim:      ['Mã lời nhắn', 'Số tim'],
   CapNhat:  ['Mã', 'Thời gian', 'STT', 'Biệt danh', 'Đang ở (tỉnh/TP)', 'Công việc', 'Ngày ấy (kỷ niệm)', 'Bây giờ (đôi dòng)', 'Trạng thái'],
   TimBan:   ['Thời gian', 'Người báo (STT)', 'Người báo', 'Bạn cần tìm', 'Thông tin', 'Đã xử lý'],
+  LoiNhan:  ['Mã (thời gian gửi)', 'Tên', 'Nội dung', 'Trạng thái'],
 };
 
 function sheet_(name) {
@@ -57,6 +59,11 @@ function handle_(p) {
       case 'timban':   return timban_(p);
       case 'admin':    return admin_(p);
       case 'duyet':    return duyet_(p);
+      case 'msgs':     return msgs_(p);
+      case 'guiloinhan': return guiLoiNhan_(p);
+      case 'pending':  return pending_(p);
+      case 'approve':  return setMsg_(p, 'duyet');
+      case 'delete':   return setMsg_(p, 'xoa');
       default:         return json_({ success: true, service: 'LopA v2' });
     }
   } catch (err) {
@@ -146,4 +153,32 @@ function duyet_(p) {
     }
   }
   return json_({ success: false, error: 'Không thấy mục này' });
+}
+
+/* ===== Lưu bút ===== (Trạng thái: cho = chờ duyệt · duyet = đã đăng · xoa = đã xoá) */
+const msgRows_ = st => rows_('LoiNhan').filter(r => r[3] === st)
+  .map(r => ({ time: String(r[0]), name: String(r[1]), content: String(r[2]) }))
+  .sort((a, b) => b.time < a.time ? -1 : 1);
+function msgs_(p) {
+  if (!okToken_(p)) return json_({ success: false, error: 'token' });
+  return json_({ success: true, messages: msgRows_('duyet') });
+}
+function guiLoiNhan_(p) {
+  if (!okToken_(p)) return json_({ success: false, error: 'Cậu điểm danh lại rồi gửi nhé.' });
+  const name = clip_(p.name, 60), content = clipText_(p.content, 1500);
+  if (!name || !content) return json_({ success: false, error: 'Nhập đủ tên và nội dung nhé.' });
+  sheet_('LoiNhan').appendRow(["'" + new Date().toISOString(), name, content, 'cho']);
+  return json_({ success: true });
+}
+function pending_(p) {
+  if (!okAdmin_(p)) return json_({ success: false, error: 'Sai mật khẩu' });
+  return json_({ success: true, pending: msgRows_('cho'), approved: msgRows_('duyet') });
+}
+function setMsg_(p, st) {
+  if (!okAdmin_(p)) return json_({ success: false, error: 'Sai mật khẩu' });
+  const sh = sheet_('LoiNhan'), v = sh.getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][0]) === String(p.time)) { sh.getRange(i + 1, 4).setValue(st); return json_({ success: true }); }
+  }
+  return json_({ success: false, error: 'Không thấy lời nhắn này' });
 }

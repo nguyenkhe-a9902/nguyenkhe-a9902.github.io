@@ -1407,7 +1407,7 @@ function initApp(payload, idx, kB64){
   document.getElementById('ds-sub').textContent = payload.dsSub;
   document.getElementById('quy-note2').innerHTML = payload.quyNote2;
   document.getElementById('today-count').textContent = data.length;
-  renderList(data); renderFund(data); renderQuySummary(); renderEvents(); renderBirthdays(); loadMessages();
+  renderList(data); renderFund(data); renderQuySummary(); renderEvents(); renderBirthdays();
   const me = data[idx][5];
   showGreeting(me); updateIdentityBtn(me);
   const nameField = document.getElementById('msg-name');
@@ -1454,7 +1454,7 @@ rcBtn.addEventListener('click', doRollcall);
 ['rc-name','rc-day','rc-month'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if(e.key === 'Enter') doRollcall(); }));
 
 /* ===== Lời nhắn — kết nối Google Sheet qua Apps Script ===== */
-const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyq2D0khetRuAIK3zrZBORzvNqzllB61yxAUgYnoz6EdRzU2nrfbSnjLhdvmkC2xWFR9Q/exec';
+/* Lưu bút đã gộp vào bộ xử lý v2 (API2) từ 08/12/2026 — bộ v1 cũ đã mất */
 
 function escapeHtml(s){
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1462,8 +1462,7 @@ function escapeHtml(s){
 
 function loadMessages(){
   const box = document.getElementById('messages-list');
-  fetch(WEBAPP_URL)
-    .then(r => r.json())
+  api2({action:'msgs'}, 'GET')
     .then(data => {
       if(!data.success || !data.messages || data.messages.length === 0){
         MSGS = []; renderLbMe();
@@ -1506,12 +1505,7 @@ document.getElementById('msg-submit').addEventListener('click', function(){
   status.textContent = 'Đang gửi…';
   status.className = 'msg-status';
 
-  const params = new URLSearchParams();
-  params.append('name', name);
-  params.append('content', content);
-
-  fetch(WEBAPP_URL, { method:'POST', body:params })
-    .then(r => r.json())
+  api2({action:'guiloinhan', name, content})
     .then(res => {
       btn.disabled = false;
       if(res.success){
@@ -1534,11 +1528,7 @@ document.getElementById('msg-submit').addEventListener('click', function(){
 let adminPass = sessionStorage.getItem('lopA-admin') || '';
 
 function loadPending(){
-  const params = new URLSearchParams();
-  params.append('action','pending');
-  params.append('password', adminPass);
-  fetch(WEBAPP_URL, { method:'POST', body:params })
-    .then(r => r.json())
+  api2({action:'pending', password: adminPass})
     .then(res => {
       if(!res.success){
         sessionStorage.removeItem('lopA-admin');
@@ -1558,7 +1548,7 @@ function loadPending(){
       box.innerHTML = res.pending.map(m => `
         <div class="pending-item">
           <p>${escapeHtml(m.content)}</p>
-          <div class="who">— ${escapeHtml(m.name)} · ${escapeHtml(m.time)}</div>
+          <div class="who">— ${escapeHtml(m.name)} · ${escapeHtml(fmtDate(m.time))}</div>
           <div class="pending-actions">
             <button class="btn-approve" data-action="approve" data-time="${escapeHtml(m.time)}">✓ Duyệt</button>
             <button class="btn-delete" data-action="delete" data-time="${escapeHtml(m.time)}">✕ Xoá</button>
@@ -1573,7 +1563,7 @@ function loadPending(){
         approvedBox.innerHTML = res.approved.map(m => `
           <div class="pending-item">
             <p>${escapeHtml(m.content)}</p>
-            <div class="who">— ${escapeHtml(m.name)} · ${escapeHtml(m.time)}</div>
+            <div class="who">— ${escapeHtml(m.name)} · ${escapeHtml(fmtDate(m.time))}</div>
             <div class="pending-actions">
               <button class="btn-delete" style="flex:1;" data-action="delete" data-time="${escapeHtml(m.time)}">✕ Xoá</button>
             </div>
@@ -1586,12 +1576,7 @@ function loadPending(){
 }
 
 function adminAction(action, time){
-  const params = new URLSearchParams();
-  params.append('action', action);
-  params.append('password', adminPass);
-  params.append('time', time);
-  fetch(WEBAPP_URL, { method:'POST', body:params })
-    .then(r => r.json())
+  api2({action, password: adminPass, time})
     .then(res => {
       if(res && res.success === false) alert(res.error || 'Thao tác không thành công, thử lại nhé.');
       loadPending(); loadMessages();
@@ -1803,7 +1788,7 @@ async function v2Init(payload, idx, kB64){
   ME.idx = idx; ME.stt = data[idx][0]; ME.nick = data[idx][5];
   MAT_LIEN_LAC = payload.matLienLac || [];
   try{ ME.token = await lopToken(kB64); }catch(e){}
-  renderTimBan(); renderXuaNay(); loadThongTin(); loadHearts();
+  renderTimBan(); renderXuaNay(); loadThongTin(); loadHearts(); loadMessages();
   // Sổ điểm danh: ghi tối đa 1 lần/ngày/máy
   const today = new Date().toISOString().slice(0,10);
   try{
