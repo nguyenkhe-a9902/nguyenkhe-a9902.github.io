@@ -27,10 +27,15 @@ function sheet_(name) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.insertSheet(name);
-    sh.appendRow(SHEETS[name]);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight('bold');
+    try {
+      sh = ss.insertSheet(name);
+      sh.appendRow(SHEETS[name]);
+      sh.setFrozenRows(1);
+      sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight('bold');
+    } catch (e) {
+      sh = ss.getSheetByName(name); // yêu cầu khác vừa tạo trước
+      if (!sh) throw e;
+    }
   }
   return sh;
 }
@@ -46,10 +51,15 @@ const rows_ = name => { const v = sheet_(name).getDataRange().getValues(); v.shi
 function doGet(e) { return handle_(e.parameter || {}); }
 function doPost(e) { return handle_(e.parameter || {}); }
 
+/* Chỉ các thao tác GHI mới cần khoá (tránh 2 người ghi cùng lúc).
+   Thao tác ĐỌC chạy song song — trước đây mọi yêu cầu đều xếp hàng chờ khoá 10 giây,
+   lúc tải trang có 6–8 yêu cầu cùng lúc nên hay bị "Lock timeout" → Quản trị bị đá ra. */
+const GHI_ = ['checkin', 'heart', 'capnhat', 'timban', 'duyet', 'guiloinhan', 'approve', 'delete'];
+
 function handle_(p) {
-  const lock = LockService.getScriptLock();
+  const lock = GHI_.indexOf(p.action) >= 0 ? LockService.getScriptLock() : null;
   try {
-    lock.waitLock(10000);
+    if (lock && !lock.tryLock(30000)) return json_({ success: false, error: 'Máy chủ đang bận, thử lại sau vài giây nhé.', busy: true });
     switch (p.action) {
       case 'checkin':  return checkin_(p);
       case 'hearts':   return hearts_(p);
@@ -67,9 +77,9 @@ function handle_(p) {
       default:         return json_({ success: true, service: 'LopA v2' });
     }
   } catch (err) {
-    return json_({ success: false, error: String(err) });
+    return json_({ success: false, error: String(err), busy: true });
   } finally {
-    try { lock.releaseLock(); } catch (e) {}
+    if (lock) try { lock.releaseLock(); } catch (e) {}
   }
 }
 

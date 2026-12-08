@@ -1416,6 +1416,7 @@ function initApp(payload, idx, kB64){
   document.body.classList.remove('locked');
   v2Init(payload, idx, kB64);
   renderMeChip(); renderSince();
+  if(adminPass) loadPending();
 }
 localStorage.removeItem('lopA-whoami'); localStorage.removeItem('lopA-skip'); // dọn dữ liệu bản cũ
 (async function(){
@@ -1527,17 +1528,33 @@ document.getElementById('msg-submit').addEventListener('click', function(){
 /* ===== Quản trị ===== */
 let adminPass = sessionStorage.getItem('lopA-admin') || '';
 
+let adminRetry = 0;
 function loadPending(){
+  if(!adminPass) return;
   api2({action:'pending', password: adminPass})
     .then(res => {
       if(!res.success){
-        sessionStorage.removeItem('lopA-admin');
-        adminPass = '';
-        document.getElementById('admin-panel').style.display = 'none';
-        document.getElementById('admin-login').style.display = 'block';
-        document.getElementById('admin-login-msg').textContent = res.error || 'Sai mật khẩu';
+        const msg = document.getElementById('admin-login-msg');
+        if(res.error === 'Sai mật khẩu'){
+          // Chỉ thoát Quản trị khi đúng là sai mật khẩu
+          sessionStorage.removeItem('lopA-admin');
+          adminPass = '';
+          document.getElementById('admin-panel').style.display = 'none';
+          document.getElementById('admin-login').style.display = 'block';
+          msg.textContent = 'Sai mật khẩu';
+        } else if(adminRetry < 3){
+          // Máy chủ bận/lỗi tạm thời → giữ đăng nhập, tự thử lại
+          adminRetry++; msg.textContent = 'Máy chủ đang bận, đang thử lại…';
+          setTimeout(loadPending, 1500 * adminRetry);
+        } else {
+          adminRetry = 0;
+          msg.textContent = 'Máy chủ đang bận — bấm Đăng nhập để thử lại.';
+          document.getElementById('admin-pass').value = adminPass;
+        }
         return;
       }
+      adminRetry = 0;
+      document.getElementById('admin-login-msg').textContent = '';
       document.getElementById('admin-login').style.display = 'none';
       loadAdmin2();
       document.getElementById('admin-panel').style.display = 'block';
@@ -1571,7 +1588,10 @@ function loadPending(){
       }
     })
     .catch(() => {
-      document.getElementById('admin-login-msg').textContent = 'Không kết nối được, thử lại.';
+      if(adminRetry < 3){ adminRetry++; setTimeout(loadPending, 1500 * adminRetry); return; }
+      adminRetry = 0;
+      document.getElementById('admin-login-msg').textContent = 'Không kết nối được — bấm Đăng nhập để thử lại.';
+      document.getElementById('admin-pass').value = adminPass;
     });
 }
 
@@ -1596,12 +1616,13 @@ document.getElementById('admin-panel').addEventListener('click', function(e){
 document.getElementById('admin-login-btn').addEventListener('click', function(){
   adminPass = document.getElementById('admin-pass').value.trim();
   if(!adminPass) return;
+  adminRetry = 0;
   sessionStorage.setItem('lopA-admin', adminPass);
   document.getElementById('admin-login-msg').textContent = 'Đang kiểm tra…';
   loadPending();
 });
 
-if(adminPass) loadPending();
+/* (Tự đăng nhập lại Quản trị sau khi tải lại trang: gọi trong initApp, lúc dữ liệu lớp đã mở xong) */
 
 /* ===== Lightbox xem ảnh phóng to ===== */
 const lightbox = document.getElementById('lightbox');
