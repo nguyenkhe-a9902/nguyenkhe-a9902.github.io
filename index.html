@@ -344,21 +344,124 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   .video-wrap{margin-bottom:18px;border:1px solid var(--rule);background:#000;box-shadow:0 2px 6px var(--shadow);}
   .video-wrap video{display:block;width:100%;aspect-ratio:16/9;}
   .video-drive iframe{display:block;width:100%;aspect-ratio:16/9;border:0;}
-  /* --- Album theo dịp --- */
-  .album-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px;margin:0 0 16px;}
-  .album-chip{flex:0 0 auto;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.82rem;padding:7px 12px;border:1px solid var(--rule);
-    background:var(--card);color:var(--ink);border-radius:18px;cursor:pointer;white-space:nowrap;}
-  .album-chip span{display:inline-block;min-width:18px;margin-left:4px;padding:0 6px;border-radius:9px;background:var(--rule);font-size:0.72rem;}
-  .album-chip.active{background:var(--margin);border-color:var(--margin);color:#fff;}
-  .album-chip.active span{background:rgba(255,255,255,0.25);}
-  .album-sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.8rem;color:var(--wood-dark);font-weight:700;margin:22px 0 12px;}
-  .gallery .photo.more{display:none;}
-  .gallery.show-all .photo.more{display:block;}
-  .clip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
-  .clip-grid .video-wrap{margin-bottom:0;}
-  .more-btn{display:block;margin:16px auto 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;padding:9px 18px;border:1px solid var(--margin);
-    background:transparent;color:var(--margin);cursor:pointer;border-radius:2px;}
+  /* ===== KỶ NIỆM — thiết kế mới ===== */
+  #kyniem{max-width:1080px;background-image:none !important;padding-left:22px;}
+  #kyniem::before{display:none;}
+  #kyniem .kn-hero{position:relative;height:min(76vh,580px);min-height:440px;border-radius:22px;overflow:hidden;background:#14120e;color:#fff;
+    margin:-12px 0 26px;box-shadow:0 22px 50px rgba(20,17,12,0.28);isolation:isolate;}
+  .kn-slide{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.1);z-index:-2;}
+  .kn-slide.on{opacity:1;animation:knZoom 10s ease-out forwards;}
+  @keyframes knZoom{from{transform:scale(1.12);}to{transform:scale(1.0);}}
+  .kn-hero::after{content:'';position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(12,10,8,0.10) 0%,rgba(12,10,8,0.25) 38%,rgba(12,10,8,0.92) 100%),
+               radial-gradient(120% 80% at 0% 100%,rgba(200,90,82,0.28),transparent 60%);}
+  .kn-dots{position:absolute;top:18px;right:18px;display:flex;gap:6px;z-index:2;}
+  .kn-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.45);transition:all .4s;}
+  .kn-dots i.on{width:22px;border-radius:4px;background:#fff;}
+  .kn-hero-in{position:absolute;left:0;right:0;bottom:0;padding:30px 30px 28px;text-shadow:0 1px 3px rgba(0,0,0,0.55);}
+  .kn-hero-in .kn-btn{text-shadow:none;}
+  .kn-eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.68rem;letter-spacing:0.24em;text-transform:uppercase;opacity:0.85;}
+  #kyniem .kn-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.04;margin:10px 0 10px;color:#fff;font-weight:400;letter-spacing:-0.01em;}
+  .kn-title em{font-family:'Caveat',cursive;font-style:normal;color:#ffd6a0;font-size:1.15em;}
+  .kn-quote{font-style:italic;opacity:0.88;max-width:540px;margin:0 0 20px;font-size:0.98rem;line-height:1.55;}
+  .kn-stats{display:flex;gap:26px;margin:0 0 22px;flex-wrap:wrap;}
+  .kn-stats b{display:block;font-family:Georgia,serif;font-size:1.7rem;font-weight:400;line-height:1;}
+  .kn-stats span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.64rem;letter-spacing:0.14em;text-transform:uppercase;opacity:0.72;}
+  .kn-cta{display:flex;gap:10px;flex-wrap:wrap;}
+  .kn-btn{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.9rem;font-weight:600;padding:12px 20px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,0.55);background:rgba(255,255,255,0.08);color:#fff;transition:transform .15s,background .2s;}
+  .kn-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,0.16);}
+  .kn-btn.primary{background:var(--margin);border-color:var(--margin);}
+  .kn-btn.primary:hover{background:var(--margin-strong);}
 
+  .kn-switch{position:sticky;top:52px;z-index:20;display:flex;gap:4px;width:max-content;margin:4px auto 26px;padding:5px;border-radius:999px;
+    background:var(--card);border:1px solid var(--rule);box-shadow:0 6px 18px var(--shadow);}
+  .kn-switch button{border:0;background:transparent;cursor:pointer;padding:10px 22px;border-radius:999px;color:var(--ink-soft);
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.92rem;font-weight:600;transition:background .2s,color .2s;}
+  .kn-switch button span{font-weight:400;opacity:0.7;margin-left:2px;}
+  .kn-switch button.on{background:var(--ink);color:var(--paper);}
+
+  .kn-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 14px;}
+  .kn-h h3{margin:0;font-family:Georgia,serif;font-weight:400;font-size:1.35rem;color:var(--ink);}
+  .kn-h span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;color:var(--ink-soft);}
+
+  .kn-albums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .kn-card{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;cursor:pointer;border:0;padding:0;background:#2a2620;
+    box-shadow:0 10px 26px var(--shadow);text-align:left;display:block;width:100%;}
+  .kn-card.big{grid-column:span 2;aspect-ratio:auto;min-height:100%;}
+  .kn-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+  .kn-card:hover img{transform:scale(1.06);}
+  .kn-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,8,6,0.85) 100%);}
+  .kc-in{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+  .kc-year{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.64rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    background:var(--margin);color:#fff;padding:4px 9px;border-radius:6px;}
+  .kc-title{font-family:Georgia,serif;font-size:1.2rem;line-height:1.2;}
+  .kn-card.big .kc-title{font-size:1.7rem;}
+  .kc-meta{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.76rem;opacity:0.85;}
+
+  .kn-ahead{position:relative;height:250px;border-radius:20px;overflow:hidden;background-size:cover;background-position:center 35%;color:#fff;margin-bottom:14px;}
+  .kn-ahead::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,0.25),rgba(10,8,6,0.85));}
+  .kn-ahead-in{position:absolute;left:0;bottom:0;padding:20px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+  .kn-ahead h3{margin:0;font-family:Georgia,serif;font-weight:400;font-size:2rem;color:#fff;line-height:1.1;}
+  .kn-back{position:absolute;top:14px;left:14px;z-index:2;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;
+    border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,0.92);color:#222;}
+  .kn-anote{color:var(--ink-soft);font-style:italic;margin:0 0 16px;line-height:1.6;}
+  #kyniem .album-sub{margin:24px 0 10px;}
+  #kyniem .gallery{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
+  #kyniem .photo,#kyniem .photo:nth-child(even){transform:none;border:0;border-radius:12px;box-shadow:none;background:var(--rule);}
+  #kyniem .photo img{transition:transform .5s ease;}
+  #kyniem .photo:hover img{transform:scale(1.05);}
+
+  .kn-feature{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;background:#000;
+    box-shadow:0 18px 44px rgba(20,17,12,0.28);margin-bottom:30px;text-align:left;}
+  .kn-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease;}
+  .kn-feature:hover img{transform:scale(1.04);}
+  .kn-feature::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.05) 30%,rgba(0,0,0,0.85));}
+  .kf-in{position:absolute;left:0;bottom:0;padding:24px;z-index:1;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+  .kf-title{font-family:Georgia,serif;font-size:clamp(1.5rem,4.5vw,2.4rem);line-height:1.1;}
+  .kn-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-bottom:30px;}
+  .kn-vcard{border:0;padding:0;background:transparent;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;}
+  .kv-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a1814;box-shadow:0 8px 20px var(--shadow);}
+  .kv-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .kn-vcard:hover .kv-thumb img{transform:scale(1.06);}
+  .kv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;z-index:2;
+    background:rgba(255,255,255,0.92);color:#1c1a16;display:flex;align-items:center;justify-content:center;font-size:1rem;padding-left:3px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);transition:transform .2s;}
+  .kv-play.big{width:76px;height:76px;font-size:1.5rem;}
+  .kn-vcard:hover .kv-play,.kn-feature:hover .kv-play{transform:translate(-50%,-50%) scale(1.08);}
+  .kv-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,0.72);color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.7rem;padding:2px 7px;border-radius:5px;}
+  .kv-title{font-family:Georgia,serif;font-size:1.02rem;}
+  .kv-tag{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.72rem;color:var(--ink-soft);margin-top:-4px;}
+
+  #kn-player{position:fixed;inset:0;z-index:300;background:rgba(8,7,6,0.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px;}
+  #kn-player[hidden]{display:none;}
+  .kp-close{position:absolute;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,0.14);color:#fff;font-size:1.1rem;cursor:pointer;}
+  .kp-title{position:absolute;top:20px;left:18px;right:70px;color:#fff;font-family:Georgia,serif;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .kp-box{width:min(1100px,100%);}
+  .kp-box video,.kp-box iframe{display:block;width:100%;aspect-ratio:16/9;max-height:80vh;border:0;border-radius:12px;background:#000;}
+  .kp-box.doc{width:auto;}
+  .kp-box.doc video{width:auto;height:min(80vh,760px);aspect-ratio:9/16;}
+
+  @media (max-width:700px){
+    #kyniem{padding:22px 12px 40px;}
+    #kyniem .kn-hero{min-height:520px;border-radius:18px;margin-top:-6px;}
+    .kn-hero-in{padding:22px 18px 20px;}
+    .kn-stats{gap:18px;}
+    .kn-stats b{font-size:1.4rem;}
+    .kn-albums{grid-template-columns:1fr 1fr;gap:10px;}
+    .kn-card{border-radius:14px;}
+    .kn-card.big{grid-column:span 2;aspect-ratio:16/10;}
+    .kc-in{padding:12px;}
+    .kc-title{font-size:1rem;}
+    .kn-ahead{height:200px;}
+    .kn-ahead h3{font-size:1.6rem;}
+    #kyniem .gallery{grid-template-columns:repeat(3,1fr);gap:4px;}
+    #kyniem .photo,#kyniem .photo:nth-child(even){border-radius:6px;}
+    .kn-switch button{padding:9px 18px;}
+    .kn-vgrid{grid-template-columns:1fr 1fr;gap:12px;}
+    .kv-title{font-size:0.9rem;}
+    .kv-play{width:38px;height:38px;}
+  }
   /* --- Tính năng v2 --- */
   .v2-btn{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;padding:9px 14px;border:1px solid var(--margin);
     background:transparent;color:var(--margin);cursor:pointer;border-radius:2px;}
@@ -908,7 +1011,7 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
           <th class="center">STT</th>
           <th>Biệt danh</th>
           <th>Họ &amp; tên</th>
-          <th>Ngày sinh</th>
+          <th>Năm sinh</th>
           <th>Địa chỉ</th>
           <th>SĐT</th>
         </tr>
@@ -1034,10 +1137,32 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
 
 <!-- ===== KỶ NIỆM ===== -->
 <section id="kyniem">
-  <div class="eyebrow">Album</div>
-  <h2>Kỷ niệm</h2>
+  <div class="kn-hero">
+    <div class="kn-slide on" data-bg="images/kho-anh/20nam-039.jpg"></div>
+    <div class="kn-slide" data-bg="images/thamco-2026-ca-lop.jpg"></div>
+    <div class="kn-slide" data-bg="images/kho-anh/hoplop-2024-018.jpg"></div>
+    <div class="kn-slide" data-bg="images/kho-anh/20nam-045.jpg"></div>
+    <div class="kn-slide" data-bg="images/kho-anh/hoplop-2026-009.jpg"></div>
+    <div class="kn-slide" data-bg="images/kho-anh/20nam-010.jpg"></div>
+    <div class="kn-dots"></div>
+    <div class="kn-hero-in">
+      <div class="kn-eyebrow">Lớp A · THCS Nguyên Khê · 1999 – 2002</div>
+      <h2 class="kn-title">Những năm tháng <em>ấy</em></h2>
+      <p class="kn-quote">Áo trắng ngày nào giờ đã đi khắp bốn phương — nơi đây giữ lại những lần mình còn được ngồi cạnh nhau.</p>
+      <div class="kn-stats">
+        <div><b id="kn-st-yr">24</b><span>năm xa trường</span></div>
+        <div><b id="kn-st-al">6</b><span>album</span></div>
+        <div><b id="kn-st-ph">0</b><span>ảnh</span></div>
+        <div><b id="kn-st-vd">11</b><span>video</span></div>
+      </div>
+      <div class="kn-cta">
+        <button type="button" class="kn-btn primary" data-play="drive">▶ Xem phim kỷ niệm</button>
+        <button type="button" class="kn-btn" data-go="anh">Mở album ảnh</button>
+      </div>
+    </div>
+  </div>
+
   <div id="since-box" style="display:none;"></div>
-  <p class="sub">Ảnh các lần họp lớp, thăm cô và mốc 20 năm ra trường — sẽ cập nhật thêm dần.</p>
 
   <div id="xuanay-box" style="display:none;">
     <div class="gallery-label">🔁 Xưa &amp; Nay</div>
@@ -1045,34 +1170,47 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div id="xuanay-list"></div>
   </div>
 
-  <div class="album-chips" role="tablist">
-    <button class="album-chip active" data-album="video">🎬 Video tổng hợp</button>
-    <button class="album-chip" data-album="thamco">💐 Thăm cô 2026 <span>16</span></button>
-    <button class="album-chip" data-album="2026">🥂 Họp lớp 2026 <span>26</span></button>
-    <button class="album-chip" data-album="2024">🌿 Họp lớp 2024 <span>53</span></button>
-    <button class="album-chip" data-album="20nam">🎓 Kỷ niệm 20 năm <span>62</span></button>
-    <button class="album-chip" data-album="kyvat">📜 Kỷ vật ngày xưa <span>7</span></button>
-    <button class="album-chip" data-album="2023">📅 Họp lớp 2023 <span>1</span></button>
+  <div class="kn-switch" role="tablist">
+    <button type="button" class="on" data-pane="anh">📷 Ảnh <span id="kn-c-ph"></span></button>
+    <button type="button" data-pane="video">🎬 Video <span>11</span></button>
   </div>
-  <div class="album" id="album-video">
-  <p class="album-note">Kỷ vật ngày xưa, kỷ niệm 20 năm, họp lớp 2024 và 2026 — gần 8 phút, có nhạc.</p>
-  <div class="video-wrap video-drive">
-    <iframe src="https://drive.google.com/file/d/1bcdMRotD_1GqAAkEGcDpxLSUTmxok4WJ/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video tổng hợp kỷ niệm lớp 9A"></iframe>
-  </div>
-  </div>
-  <div class="album" id="album-thamco" hidden>
-  <p class="album-note">Lần đầu tiên lớp mình cùng về thăm cô chủ nhiệm nhân ngày 20/11 — tặng hoa, giỏ quả, thiệp chúc của cả lớp và ngồi hàn huyên chuyện xưa.</p>
-  <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/thamco-2026-poster.jpg">
-      <source src="videos/thamco-2026.mp4?v=2" type="video/mp4">
-    </video>
-  </div>
-  <p class="album-note" style="margin-top:4px;">🎥 Quây quần bên cô, trao quà — clip gốc có tiếng:</p>
-  <div class="video-wrap video-doc">
-    <video controls playsinline preload="none" poster="images/thamco-2026-trao-qua-poster.jpg">
-      <source src="videos/thamco-2026-trao-qua.mp4" type="video/mp4">
-    </video>
-  </div>
+
+  <div class="kn-pane" id="kn-anh">
+    <div class="kn-albums-wrap">
+      <div class="kn-h"><h3>Album theo dịp</h3><span>Mới nhất ở trước — chọn một album để xem</span></div>
+      <div class="kn-albums">
+      <button class="kn-card big" type="button" data-album="thamco">
+        <img src="images/thamco-2026-ca-lop.jpg" alt="Thăm cô Nhung" loading="lazy">
+        <span class="kc-in"><span class="kc-year">15.11.2026</span><span class="kc-title">Thăm cô Nhung</span><span class="kc-meta">16 ảnh</span></span>
+      </button>
+      <button class="kn-card" type="button" data-album="2026">
+        <img src="images/kho-anh/hoplop-2026-009.jpg" alt="Họp lớp 2026" loading="lazy">
+        <span class="kc-in"><span class="kc-year">2026</span><span class="kc-title">Họp lớp 2026</span><span class="kc-meta">26 ảnh</span></span>
+      </button>
+      <button class="kn-card" type="button" data-album="2024">
+        <img src="images/kho-anh/hoplop-2024-018.jpg" alt="Họp lớp 2024" loading="lazy">
+        <span class="kc-in"><span class="kc-year">2024</span><span class="kc-title">Họp lớp 2024</span><span class="kc-meta">53 ảnh</span></span>
+      </button>
+      <button class="kn-card" type="button" data-album="2023">
+        <img src="images/kyniem-hoplop-2023.jpg" alt="Họp lớp 2023" loading="lazy">
+        <span class="kc-in"><span class="kc-year">2023</span><span class="kc-title">Họp lớp 2023</span><span class="kc-meta">1 ảnh</span></span>
+      </button>
+      <button class="kn-card" type="button" data-album="20nam">
+        <img src="images/kho-anh/20nam-039.jpg" alt="20 năm ra trường" loading="lazy">
+        <span class="kc-in"><span class="kc-year">2022</span><span class="kc-title">20 năm ra trường</span><span class="kc-meta">62 ảnh</span></span>
+      </button>
+      <button class="kn-card" type="button" data-album="kyvat">
+        <img src="images/kho-anh/ky-vat-003.jpg" alt="Kỷ vật ngày xưa" loading="lazy">
+        <span class="kc-in"><span class="kc-year">1999 – 2002</span><span class="kc-title">Kỷ vật ngày xưa</span><span class="kc-meta">7 ảnh</span></span>
+      </button>
+      </div>
+    </div>
+    <div class="album" id="album-thamco" hidden>
+      <div class="kn-ahead" style="background-image:url('images/thamco-2026-ca-lop.jpg')">
+        <button class="kn-back" type="button">← Tất cả album</button>
+        <div class="kn-ahead-in"><span class="kc-year">15.11.2026</span><h3>Thăm cô Nhung</h3><span class="kc-meta">16 ảnh · bấm vào ảnh để xem to</span></div>
+      </div>
+      <p class="kn-anote">Lần đầu tiên lớp mình cùng về thăm cô chủ nhiệm nhân ngày 20/11 — tặng hoa, giỏ quả, thiệp chúc của cả lớp và ngồi hàn huyên chuyện xưa.</p>
   <div class="gallery">
     <div class="photo"><img src="images/thamco-2026-ca-lop.jpg" width="1400" height="1050" alt="Cả lớp chụp cùng cô Nhung" loading="lazy"></div>
     <div class="photo"><img src="images/thamco-2026-tha-tim.jpg" width="1400" height="1050" alt="Cả lớp thả tim cùng cô" loading="lazy"></div>
@@ -1094,14 +1232,13 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/thamco-2026-ban-07.jpg" width="852" height="1000" alt="Bạn lớp A chụp cùng cô Nhung" loading="lazy"></div>
     <div class="photo"><img src="images/thamco-2026-ban-08.jpg" width="852" height="1000" alt="Bạn lớp A chụp cùng cô Nhung" loading="lazy"></div>
   </div>
-  </div>
-  <div class="album" id="album-2026" hidden>
-  <p class="album-note">Họp lớp năm 2026 — nhà hàng và hát karaoke.</p>
-  <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/hoplop-2026.jpg">
-      <source src="videos/hoplop-2026.mp4" type="video/mp4">
-    </video>
-  </div>
+    </div>
+    <div class="album" id="album-2026" hidden>
+      <div class="kn-ahead" style="background-image:url('images/kho-anh/hoplop-2026-009.jpg')">
+        <button class="kn-back" type="button">← Tất cả album</button>
+        <div class="kn-ahead-in"><span class="kc-year">2026</span><h3>Họp lớp 2026</h3><span class="kc-meta">26 ảnh · bấm vào ảnh để xem to</span></div>
+      </div>
+      <p class="kn-anote">Nâng ly ở nhà hàng rồi kéo nhau đi hát — vẫn ồn ào như hồi còn ngồi chung lớp.</p>
   <div class="gallery">
     <div class="photo"><img src="images/kyniem-hoplop-2026.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2026-001.jpg" data-full="images/kho-anh/hoplop-2026-001.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
@@ -1130,37 +1267,13 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/kho-anh/t/hoplop-2026-024.jpg" data-full="images/kho-anh/hoplop-2026-024.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2026-025.jpg" data-full="images/kho-anh/hoplop-2026-025.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
   </div>
-  <div class="album-sub">🎤 Clip gốc có tiếng · 4 clip</div>
-  <div class="clip-grid">
-    <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-1.jpg">
-      <source src="videos/hoplop-2026-clip-1.mp4" type="video/mp4">
-    </video>
-  </div>
-    <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-2.jpg">
-      <source src="videos/hoplop-2026-clip-2.mp4" type="video/mp4">
-    </video>
-  </div>
-    <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-3.jpg">
-      <source src="videos/hoplop-2026-clip-3.mp4" type="video/mp4">
-    </video>
-  </div>
-    <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-4.jpg">
-      <source src="videos/hoplop-2026-clip-4.mp4" type="video/mp4">
-    </video>
-  </div>
-  </div>
-  </div>
-  <div class="album" id="album-2024" hidden>
-  <p class="album-note">Họp lớp năm 2024 — nhà hàng ven hồ và hát karaoke.</p>
-  <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/hoplop-2024.jpg">
-      <source src="videos/hoplop-2024.mp4" type="video/mp4">
-    </video>
-  </div>
+    </div>
+    <div class="album" id="album-2024" hidden>
+      <div class="kn-ahead" style="background-image:url('images/kho-anh/hoplop-2024-018.jpg')">
+        <button class="kn-back" type="button">← Tất cả album</button>
+        <div class="kn-ahead-in"><span class="kc-year">2024</span><h3>Họp lớp 2024</h3><span class="kc-meta">53 ảnh · bấm vào ảnh để xem to</span></div>
+      </div>
+      <p class="kn-anote">Một buổi trưa bên hồ, hành lang gỗ và những bức ảnh đông đủ.</p>
   <div class="gallery">
     <div class="photo"><img src="images/kyniem-hoplop-2024.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2024-001.jpg" data-full="images/kho-anh/hoplop-2024-001.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
@@ -1216,14 +1329,23 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/kho-anh/t/hoplop-2024-051.jpg" data-full="images/kho-anh/hoplop-2024-051.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2024-052.jpg" data-full="images/kho-anh/hoplop-2024-052.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
   </div>
+    </div>
+    <div class="album" id="album-2023" hidden>
+      <div class="kn-ahead" style="background-image:url('images/kyniem-hoplop-2023.jpg')">
+        <button class="kn-back" type="button">← Tất cả album</button>
+        <div class="kn-ahead-in"><span class="kc-year">2023</span><h3>Họp lớp 2023</h3><span class="kc-meta">1 ảnh · bấm vào ảnh để xem to</span></div>
+      </div>
+      <p class="kn-anote">Bạn nào còn ảnh buổi này thì gửi thêm cho lớp nhé!</p>
+  <div class="gallery">
+    <div class="photo"><img src="images/kyniem-hoplop-2023.jpg" width="400" height="400" alt="Họp lớp 2023" loading="lazy"></div>
   </div>
-  <div class="album" id="album-20nam" hidden>
-  <p class="album-note">Kỷ niệm 20 năm ra trường — áo dài trắng về thăm trường, chụp lớp học và liên hoan.</p>
-  <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/kyniem-20nam.jpg">
-      <source src="videos/kyniem-20nam.mp4" type="video/mp4">
-    </video>
-  </div>
+    </div>
+    <div class="album" id="album-20nam" hidden>
+      <div class="kn-ahead" style="background-image:url('images/kho-anh/20nam-039.jpg')">
+        <button class="kn-back" type="button">← Tất cả album</button>
+        <div class="kn-ahead-in"><span class="kc-year">2022</span><h3>20 năm ra trường</h3><span class="kc-meta">62 ảnh · bấm vào ảnh để xem to</span></div>
+      </div>
+      <p class="kn-anote">Mặc lại áo dài trắng, về đúng sân trường năm ấy — 20 năm, chỉ như một cái chớp mắt.</p>
   <div class="gallery">
     <div class="photo"><img src="images/kyniem-20nam-1.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
     <div class="photo"><img src="images/kyniem-20nam-2.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
@@ -1288,14 +1410,13 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/kho-anh/t/20nam-058.jpg" data-full="images/kho-anh/20nam-058.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/20nam-059.jpg" data-full="images/kho-anh/20nam-059.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
   </div>
-  </div>
-  <div class="album" id="album-kyvat" hidden>
-  <p class="album-note">Lưu bút, thiệp, giấy mời — những thứ còn giữ được từ ngày ấy. Bạn nào còn kỷ vật thì gửi thêm nhé!</p>
-  <div class="video-wrap">
-    <video controls playsinline preload="none" poster="images/poster/ky-vat.jpg">
-      <source src="videos/ky-vat.mp4" type="video/mp4">
-    </video>
-  </div>
+    </div>
+    <div class="album" id="album-kyvat" hidden>
+      <div class="kn-ahead" style="background-image:url('images/kho-anh/ky-vat-003.jpg')">
+        <button class="kn-back" type="button">← Tất cả album</button>
+        <div class="kn-ahead-in"><span class="kc-year">1999 – 2002</span><h3>Kỷ vật ngày xưa</h3><span class="kc-meta">7 ảnh · bấm vào ảnh để xem to</span></div>
+      </div>
+      <p class="kn-anote">Lưu bút, thiệp, giấy mời — những thứ còn giữ được từ ngày ấy. Bạn nào còn kỷ vật thì gửi thêm nhé!</p>
   <div class="gallery">
     <div class="photo"><img src="images/kho-anh/t/ky-vat-001.jpg" data-full="images/kho-anh/ky-vat-001.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/ky-vat-002.jpg" data-full="images/kho-anh/ky-vat-002.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
@@ -1305,11 +1426,67 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/kho-anh/t/ky-vat-006.jpg" data-full="images/kho-anh/ky-vat-006.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/ky-vat-007.jpg" data-full="images/kho-anh/ky-vat-007.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
   </div>
+    </div>
   </div>
-  <div class="album" id="album-2023" hidden>
-  <div class="gallery">
-    <div class="photo"><img src="images/kyniem-hoplop-2023.jpg" width="400" height="400" alt="Họp lớp 2023" loading="lazy"></div>
+
+  <div class="kn-pane" id="kn-video" hidden>
+    <button type="button" class="kn-feature" data-play="drive">
+      <img src="images/poster/phim-ky-niem.jpg" alt="" loading="lazy">
+      <span class="kf-in"><span class="kc-year">Phim kỷ niệm · có nhạc</span><span class="kf-title">Những năm tháng ấy</span><span class="kc-meta">7:50 · kỷ vật, 20 năm, họp lớp 2024 &amp; 2026</span></span>
+      <span class="kv-play big">▶</span>
+    </button>
+    <div class="kn-h"><h3>Phim từng dịp</h3><span>Có nhạc, dựng từ ảnh</span></div>
+    <div class="kn-vgrid">
+      <button class="kn-vcard" type="button" data-src="videos/thamco-2026.mp4?v=2" data-title="Thăm cô Nhung 2026">
+        <span class="kv-thumb"><img src="images/thamco-2026-poster.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:02</span></span>
+        <span class="kv-title">Thăm cô Nhung 2026</span><span class="kv-tag">Thăm cô</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/hoplop-2026.mp4" data-title="Họp lớp 2026">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2026.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:07</span></span>
+        <span class="kv-title">Họp lớp 2026</span><span class="kv-tag">Họp lớp</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/hoplop-2024.mp4" data-title="Họp lớp 2024">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2024.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:17</span></span>
+        <span class="kv-title">Họp lớp 2024</span><span class="kv-tag">Họp lớp</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/kyniem-20nam.mp4" data-title="20 năm ra trường">
+        <span class="kv-thumb"><img src="images/poster/kyniem-20nam.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:33</span></span>
+        <span class="kv-title">20 năm ra trường</span><span class="kv-tag">Kỷ niệm</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/ky-vat.mp4" data-title="Kỷ vật ngày xưa">
+        <span class="kv-thumb"><img src="images/poster/ky-vat.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">0:29</span></span>
+        <span class="kv-title">Kỷ vật ngày xưa</span><span class="kv-tag">Kỷ vật</span>
+      </button>
+    </div>
+    <div class="kn-h"><h3>Clip gốc</h3><span>Quay tại chỗ, có tiếng</span></div>
+    <div class="kn-vgrid">
+      <button class="kn-vcard" type="button" data-src="videos/thamco-2026-trao-qua.mp4" data-title="Trao quà cho cô" data-doc="1">
+        <span class="kv-thumb"><img src="images/thamco-2026-trao-qua-poster.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:27</span></span>
+        <span class="kv-title">Trao quà cho cô</span><span class="kv-tag">Thăm cô · có tiếng</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/hoplop-2026-clip-1.mp4" data-title="Họp lớp 2026 · clip 1">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2026-clip-1.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">0:14</span></span>
+        <span class="kv-title">Họp lớp 2026 · clip 1</span><span class="kv-tag">Có tiếng</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/hoplop-2026-clip-2.mp4" data-title="Họp lớp 2026 · clip 2">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2026-clip-2.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">0:43</span></span>
+        <span class="kv-title">Họp lớp 2026 · clip 2</span><span class="kv-tag">Có tiếng</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/hoplop-2026-clip-3.mp4" data-title="Họp lớp 2026 · clip 3">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2026-clip-3.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:01</span></span>
+        <span class="kv-title">Họp lớp 2026 · clip 3</span><span class="kv-tag">Có tiếng</span>
+      </button>
+      <button class="kn-vcard" type="button" data-src="videos/hoplop-2026-clip-4.mp4" data-title="Họp lớp 2026 · clip 4">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2026-clip-4.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">0:56</span></span>
+        <span class="kv-title">Họp lớp 2026 · clip 4</span><span class="kv-tag">Có tiếng</span>
+      </button>
+    </div>
   </div>
+
+  <div id="kn-player" hidden>
+    <button type="button" class="kp-close" aria-label="Đóng">✕</button>
+    <div class="kp-title"></div>
+    <div class="kp-box"></div>
   </div>
 </section>
 
@@ -1471,9 +1648,8 @@ function fmt(v){
   return '<span class="paid">'+v.toLocaleString('vi-VN')+'đ</span>';
 }
 function maskDay(dob){
-  const m = /^(\d{2})\/(\d{2})(?:\/(\d{4}))?$/.exec(dob);
-  if(!m) return dob || '';
-  return `**/${m[2]}` + (m[3] ? `/${m[3]}` : '');
+  const m = /(\d{4})\s*$/.exec(dob || '');
+  return m ? m[1] : '';
 }
 function renderList(rows){
   document.getElementById('tbody').innerHTML = rows.map(r => `
@@ -1878,23 +2054,72 @@ document.querySelectorAll('.gallery img').forEach(img => {
     lbShow(galleryImgs.indexOf(img)); lightbox.classList.add('open');
   });
 });
-/* Album theo dịp: chọn chip để xem từng album, mỗi lưới hiện 12 ảnh đầu */
+/* ===== Kỷ niệm: hero trình chiếu, chuyển Ảnh/Video, album, trình phát video ===== */
 (function(){
-  const chips = document.querySelectorAll('.album-chip');
-  chips.forEach(ch => ch.addEventListener('click', () => {
-    chips.forEach(c => c.classList.toggle('active', c === ch));
-    document.querySelectorAll('.album').forEach(a => a.hidden = (a.id !== 'album-' + ch.dataset.album));
-    ch.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  const sec = document.getElementById('kyniem'); if(!sec) return;
+  const DRIVE = 'https://drive.google.com/file/d/1bcdMRotD_1GqAAkEGcDpxLSUTmxok4WJ/preview';
+
+  // Số liệu
+  const nPhotos = sec.querySelectorAll('.album .gallery img').length;
+  const st = id => document.getElementById(id);
+  st('kn-st-ph').textContent = nPhotos;
+  st('kn-c-ph').textContent = nPhotos;
+  st('kn-st-yr').textContent = Math.max(1, new Date().getFullYear() - 2002);
+
+  // Hero trình chiếu
+  const slides = Array.from(sec.querySelectorAll('.kn-slide'));
+  const dots = sec.querySelector('.kn-dots');
+  slides.forEach((s,i) => { const d = document.createElement('i'); if(i===0) d.className='on'; dots.appendChild(d); });
+  const load = s => { if(!s.style.backgroundImage) s.style.backgroundImage = `url('${s.dataset.bg}')`; };
+  load(slides[0]); if(slides[1]) load(slides[1]);
+  let cur = 0, timer = null;
+  function go(i){
+    slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
+    cur = (i + slides.length) % slides.length;
+    load(slides[cur]); load(slides[(cur+1) % slides.length]);
+    void slides[cur].offsetWidth;
+    slides[cur].classList.add('on'); dots.children[cur].classList.add('on');
+  }
+  function start(){ if(!timer) timer = setInterval(() => { if(sec.classList.contains('active') && !document.hidden) go(cur+1); }, 5500); }
+  start();
+
+  // Chuyển Ảnh / Video
+  const sw = sec.querySelectorAll('.kn-switch button');
+  function pane(p){
+    sw.forEach(b => b.classList.toggle('on', b.dataset.pane === p));
+    sec.querySelectorAll('.kn-pane').forEach(x => x.hidden = (x.id !== 'kn-' + p));
+  }
+  function toSwitch(){ const s = sec.querySelector('.kn-switch'); window.scrollTo({top: s.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'}); }
+  sw.forEach(b => b.addEventListener('click', () => { pane(b.dataset.pane); }));
+  sec.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pane(b.dataset.go); showAlbums(); toSwitch(); }));
+
+  // Album
+  const wrap = sec.querySelector('.kn-albums-wrap');
+  function showAlbums(){ sec.querySelectorAll('.album').forEach(a => a.hidden = true); wrap.hidden = false; }
+  sec.querySelectorAll('.kn-card').forEach(c => c.addEventListener('click', () => {
+    wrap.hidden = true;
+    sec.querySelectorAll('.album').forEach(a => a.hidden = (a.id !== 'album-' + c.dataset.album));
+    toSwitch();
   }));
-  document.querySelectorAll('.album .gallery').forEach(g => {
-    const ps = g.querySelectorAll('.photo'); const LIM = 12;
-    if(ps.length <= LIM + 3) return;
-    ps.forEach((p,i) => { if(i >= LIM) p.classList.add('more'); });
-    const b = document.createElement('button'); b.className = 'more-btn'; b.type = 'button';
-    b.textContent = 'Xem thêm ' + (ps.length - LIM) + ' ảnh ▾';
-    b.addEventListener('click', () => { g.classList.add('show-all'); b.remove(); });
-    g.after(b);
-  });
+  sec.querySelectorAll('.kn-back').forEach(b => b.addEventListener('click', () => { showAlbums(); toSwitch(); }));
+
+  // Trình phát video
+  const pl = document.getElementById('kn-player');
+  const box = pl.querySelector('.kp-box');
+  function openVideo(src, title, doc){
+    box.className = 'kp-box' + (doc ? ' doc' : '');
+    box.innerHTML = src === 'drive'
+      ? `<iframe src="${DRIVE}" allow="autoplay; fullscreen" allowfullscreen title="Phim kỷ niệm"></iframe>`
+      : `<video src="${src}" controls autoplay playsinline></video>`;
+    pl.querySelector('.kp-title').textContent = title || '';
+    pl.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function closeVideo(){ box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = ''; }
+  sec.querySelectorAll('[data-play="drive"]').forEach(b => b.addEventListener('click', () => openVideo('drive', 'Những năm tháng ấy · Phim kỷ niệm')));
+  sec.querySelectorAll('.kn-vcard').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.src, b.dataset.title, b.dataset.doc)));
+  pl.querySelector('.kp-close').addEventListener('click', closeVideo);
+  pl.addEventListener('click', e => { if(e.target === pl) closeVideo(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !pl.hidden) closeVideo(); });
 })();
 lightbox.addEventListener('click', function(e){
   if(e.target.closest('.lb-prev')){ lbShow(lbIndex-1); return; }
