@@ -344,6 +344,19 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   .video-wrap{margin-bottom:18px;border:1px solid var(--rule);background:#000;box-shadow:0 2px 6px var(--shadow);}
   .video-wrap video{display:block;width:100%;aspect-ratio:16/9;}
   .video-drive iframe{display:block;width:100%;aspect-ratio:16/9;border:0;}
+  /* --- Album theo dịp --- */
+  .album-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px;margin:0 0 16px;}
+  .album-chip{flex:0 0 auto;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.82rem;padding:7px 12px;border:1px solid var(--rule);
+    background:var(--card);color:var(--ink);border-radius:18px;cursor:pointer;white-space:nowrap;}
+  .album-chip span{display:inline-block;min-width:18px;margin-left:4px;padding:0 6px;border-radius:9px;background:var(--rule);font-size:0.72rem;}
+  .album-chip.active{background:var(--margin);border-color:var(--margin);color:#fff;}
+  .album-chip.active span{background:rgba(255,255,255,0.25);}
+  .album-sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.8rem;color:var(--wood-dark);font-weight:700;margin:22px 0 12px;}
+  .gallery .photo.more{display:none;}
+  .gallery.show-all .photo.more{display:block;}
+  .more-btn{display:block;margin:16px auto 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;padding:9px 18px;border:1px solid var(--margin);
+    background:transparent;color:var(--margin);cursor:pointer;border-radius:2px;}
+
   /* --- Tính năng v2 --- */
   .v2-btn{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;padding:9px 14px;border:1px solid var(--margin);
     background:transparent;color:var(--margin);cursor:pointer;border-radius:2px;}
@@ -1030,7 +1043,22 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div id="xuanay-list"></div>
   </div>
 
-  <div class="gallery-label">💐 Thăm cô Nhung · Chủ nhật 15/11/2026</div>
+  <div class="album-chips" role="tablist">
+    <button class="album-chip active" data-album="video">🎬 Video tổng hợp</button>
+    <button class="album-chip" data-album="thamco">💐 Thăm cô 2026 <span>16</span></button>
+    <button class="album-chip" data-album="2026">🥂 Họp lớp 2026 <span>26</span></button>
+    <button class="album-chip" data-album="2024">🌿 Họp lớp 2024 <span>53</span></button>
+    <button class="album-chip" data-album="20nam">🎓 Kỷ niệm 20 năm <span>62</span></button>
+    <button class="album-chip" data-album="kyvat">📜 Kỷ vật ngày xưa <span>7</span></button>
+    <button class="album-chip" data-album="2023">📅 Họp lớp 2023 <span>1</span></button>
+  </div>
+  <div class="album" id="album-video">
+  <p class="album-note">Kỷ vật ngày xưa, kỷ niệm 20 năm, họp lớp 2024 và 2026 — gần 8 phút, có nhạc.</p>
+  <div class="video-wrap video-drive">
+    <iframe src="https://drive.google.com/file/d/1bcdMRotD_1GqAAkEGcDpxLSUTmxok4WJ/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video tổng hợp kỷ niệm lớp 9A"></iframe>
+  </div>
+  </div>
+  <div class="album" id="album-thamco" hidden>
   <p class="album-note">Lần đầu tiên lớp mình cùng về thăm cô chủ nhiệm nhân ngày 20/11 — tặng hoa, giỏ quả, thiệp chúc của cả lớp và ngồi hàn huyên chuyện xưa.</p>
   <div class="video-wrap">
     <video controls playsinline preload="none" poster="images/thamco-2026-poster.jpg">
@@ -1052,7 +1080,7 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/thamco-2026-selfie-1.jpg" width="1400" height="587" alt="Ảnh tự sướng cả nhóm" loading="lazy"></div>
     <div class="photo"><img src="images/thamco-2026-selfie-2.jpg" width="1050" height="1400" alt="Ảnh tự sướng vui vẻ" loading="lazy"></div>
   </div>
-  <div class="gallery-label" style="margin-top:22px;">🌸 Từng bạn bên cô</div>
+  <div class="album-sub">🌸 Từng bạn bên cô</div>
   <div class="gallery">
     <div class="photo"><img src="images/thamco-2026-lop-truong-tang-hoa.jpg" width="1050" height="1400" alt="Lớp trưởng bên cô" loading="lazy"></div>
     <div class="photo"><img src="images/thamco-2026-ban-01.jpg" width="852" height="1000" alt="Bạn lớp A chụp cùng cô Nhung" loading="lazy"></div>
@@ -1064,23 +1092,102 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/thamco-2026-ban-07.jpg" width="852" height="1000" alt="Bạn lớp A chụp cùng cô Nhung" loading="lazy"></div>
     <div class="photo"><img src="images/thamco-2026-ban-08.jpg" width="852" height="1000" alt="Bạn lớp A chụp cùng cô Nhung" loading="lazy"></div>
   </div>
-
-  <div class="gallery-label" style="margin-top:26px;">🎬 Video tổng hợp kỷ niệm</div>
-  <p class="album-note">Kỷ vật ngày xưa, kỷ niệm 20 năm, họp lớp 2024 và 2026 — gần 8 phút, có nhạc.</p>
-  <div class="video-wrap video-drive">
-    <iframe src="https://drive.google.com/file/d/1bcdMRotD_1GqAAkEGcDpxLSUTmxok4WJ/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video tổng hợp kỷ niệm lớp 9A"></iframe>
   </div>
-
-  <div class="gallery-label" style="margin-top:22px;">📸 Kho ảnh chung · 143 ảnh</div>
-  <p class="album-note">Bấm vào ảnh để xem to, vuốt hoặc bấm mũi tên để xem tiếp.</p>
+  <div class="album" id="album-2026" hidden>
+  <p class="album-note">Họp lớp năm 2026 — nhà hàng và hát karaoke.</p>
   <div class="gallery">
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-001.jpg" data-full="images/kho-anh/ky-vat-001.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-002.jpg" data-full="images/kho-anh/ky-vat-002.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-003.jpg" data-full="images/kho-anh/ky-vat-003.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-004.jpg" data-full="images/kho-anh/ky-vat-004.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-005.jpg" data-full="images/kho-anh/ky-vat-005.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-006.jpg" data-full="images/kho-anh/ky-vat-006.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/ky-vat-007.jpg" data-full="images/kho-anh/ky-vat-007.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kyniem-hoplop-2026.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-001.jpg" data-full="images/kho-anh/hoplop-2026-001.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-002.jpg" data-full="images/kho-anh/hoplop-2026-002.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-003.jpg" data-full="images/kho-anh/hoplop-2026-003.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-004.jpg" data-full="images/kho-anh/hoplop-2026-004.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-005.jpg" data-full="images/kho-anh/hoplop-2026-005.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-006.jpg" data-full="images/kho-anh/hoplop-2026-006.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-007.jpg" data-full="images/kho-anh/hoplop-2026-007.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-008.jpg" data-full="images/kho-anh/hoplop-2026-008.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-009.jpg" data-full="images/kho-anh/hoplop-2026-009.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-010.jpg" data-full="images/kho-anh/hoplop-2026-010.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-011.jpg" data-full="images/kho-anh/hoplop-2026-011.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-012.jpg" data-full="images/kho-anh/hoplop-2026-012.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-013.jpg" data-full="images/kho-anh/hoplop-2026-013.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-014.jpg" data-full="images/kho-anh/hoplop-2026-014.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-015.jpg" data-full="images/kho-anh/hoplop-2026-015.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-016.jpg" data-full="images/kho-anh/hoplop-2026-016.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-017.jpg" data-full="images/kho-anh/hoplop-2026-017.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-018.jpg" data-full="images/kho-anh/hoplop-2026-018.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-019.jpg" data-full="images/kho-anh/hoplop-2026-019.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-020.jpg" data-full="images/kho-anh/hoplop-2026-020.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-021.jpg" data-full="images/kho-anh/hoplop-2026-021.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-022.jpg" data-full="images/kho-anh/hoplop-2026-022.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-023.jpg" data-full="images/kho-anh/hoplop-2026-023.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-024.jpg" data-full="images/kho-anh/hoplop-2026-024.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-025.jpg" data-full="images/kho-anh/hoplop-2026-025.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
+  </div>
+  </div>
+  <div class="album" id="album-2024" hidden>
+  <p class="album-note">Họp lớp năm 2024 — nhà hàng ven hồ và hát karaoke.</p>
+  <div class="gallery">
+    <div class="photo"><img src="images/kyniem-hoplop-2024.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-001.jpg" data-full="images/kho-anh/hoplop-2024-001.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-002.jpg" data-full="images/kho-anh/hoplop-2024-002.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-003.jpg" data-full="images/kho-anh/hoplop-2024-003.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-004.jpg" data-full="images/kho-anh/hoplop-2024-004.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-005.jpg" data-full="images/kho-anh/hoplop-2024-005.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-006.jpg" data-full="images/kho-anh/hoplop-2024-006.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-007.jpg" data-full="images/kho-anh/hoplop-2024-007.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-008.jpg" data-full="images/kho-anh/hoplop-2024-008.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-009.jpg" data-full="images/kho-anh/hoplop-2024-009.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-010.jpg" data-full="images/kho-anh/hoplop-2024-010.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-011.jpg" data-full="images/kho-anh/hoplop-2024-011.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-012.jpg" data-full="images/kho-anh/hoplop-2024-012.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-013.jpg" data-full="images/kho-anh/hoplop-2024-013.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-014.jpg" data-full="images/kho-anh/hoplop-2024-014.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-015.jpg" data-full="images/kho-anh/hoplop-2024-015.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-016.jpg" data-full="images/kho-anh/hoplop-2024-016.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-017.jpg" data-full="images/kho-anh/hoplop-2024-017.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-018.jpg" data-full="images/kho-anh/hoplop-2024-018.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-019.jpg" data-full="images/kho-anh/hoplop-2024-019.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-020.jpg" data-full="images/kho-anh/hoplop-2024-020.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-021.jpg" data-full="images/kho-anh/hoplop-2024-021.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-022.jpg" data-full="images/kho-anh/hoplop-2024-022.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-023.jpg" data-full="images/kho-anh/hoplop-2024-023.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-024.jpg" data-full="images/kho-anh/hoplop-2024-024.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-025.jpg" data-full="images/kho-anh/hoplop-2024-025.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-026.jpg" data-full="images/kho-anh/hoplop-2024-026.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-027.jpg" data-full="images/kho-anh/hoplop-2024-027.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-028.jpg" data-full="images/kho-anh/hoplop-2024-028.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-029.jpg" data-full="images/kho-anh/hoplop-2024-029.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-030.jpg" data-full="images/kho-anh/hoplop-2024-030.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-031.jpg" data-full="images/kho-anh/hoplop-2024-031.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-032.jpg" data-full="images/kho-anh/hoplop-2024-032.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-033.jpg" data-full="images/kho-anh/hoplop-2024-033.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-034.jpg" data-full="images/kho-anh/hoplop-2024-034.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-035.jpg" data-full="images/kho-anh/hoplop-2024-035.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-036.jpg" data-full="images/kho-anh/hoplop-2024-036.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-037.jpg" data-full="images/kho-anh/hoplop-2024-037.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-038.jpg" data-full="images/kho-anh/hoplop-2024-038.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-039.jpg" data-full="images/kho-anh/hoplop-2024-039.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-040.jpg" data-full="images/kho-anh/hoplop-2024-040.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-041.jpg" data-full="images/kho-anh/hoplop-2024-041.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-042.jpg" data-full="images/kho-anh/hoplop-2024-042.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-043.jpg" data-full="images/kho-anh/hoplop-2024-043.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-044.jpg" data-full="images/kho-anh/hoplop-2024-044.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-045.jpg" data-full="images/kho-anh/hoplop-2024-045.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-046.jpg" data-full="images/kho-anh/hoplop-2024-046.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-047.jpg" data-full="images/kho-anh/hoplop-2024-047.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-048.jpg" data-full="images/kho-anh/hoplop-2024-048.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-049.jpg" data-full="images/kho-anh/hoplop-2024-049.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-050.jpg" data-full="images/kho-anh/hoplop-2024-050.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-051.jpg" data-full="images/kho-anh/hoplop-2024-051.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-052.jpg" data-full="images/kho-anh/hoplop-2024-052.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
+  </div>
+  </div>
+  <div class="album" id="album-20nam" hidden>
+  <p class="album-note">Kỷ niệm 20 năm ra trường — áo dài trắng về thăm trường, chụp lớp học và liên hoan.</p>
+  <div class="gallery">
+    <div class="photo"><img src="images/kyniem-20nam-1.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
+    <div class="photo"><img src="images/kyniem-20nam-2.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
+    <div class="photo"><img src="images/kyniem-20nam-3.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/20nam-001.jpg" data-full="images/kho-anh/20nam-001.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/20nam-002.jpg" data-full="images/kho-anh/20nam-002.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/20nam-003.jpg" data-full="images/kho-anh/20nam-003.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
@@ -1140,97 +1247,24 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/kho-anh/t/20nam-057.jpg" data-full="images/kho-anh/20nam-057.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/20nam-058.jpg" data-full="images/kho-anh/20nam-058.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/20nam-059.jpg" data-full="images/kho-anh/20nam-059.jpg" width="400" height="400" alt="Kỷ niệm 20 năm" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-001.jpg" data-full="images/kho-anh/hoplop-2024-001.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-002.jpg" data-full="images/kho-anh/hoplop-2024-002.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-003.jpg" data-full="images/kho-anh/hoplop-2024-003.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-004.jpg" data-full="images/kho-anh/hoplop-2024-004.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-005.jpg" data-full="images/kho-anh/hoplop-2024-005.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-006.jpg" data-full="images/kho-anh/hoplop-2024-006.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-007.jpg" data-full="images/kho-anh/hoplop-2024-007.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-008.jpg" data-full="images/kho-anh/hoplop-2024-008.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-009.jpg" data-full="images/kho-anh/hoplop-2024-009.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-010.jpg" data-full="images/kho-anh/hoplop-2024-010.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-011.jpg" data-full="images/kho-anh/hoplop-2024-011.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-012.jpg" data-full="images/kho-anh/hoplop-2024-012.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-013.jpg" data-full="images/kho-anh/hoplop-2024-013.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-014.jpg" data-full="images/kho-anh/hoplop-2024-014.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-015.jpg" data-full="images/kho-anh/hoplop-2024-015.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-016.jpg" data-full="images/kho-anh/hoplop-2024-016.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-017.jpg" data-full="images/kho-anh/hoplop-2024-017.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-018.jpg" data-full="images/kho-anh/hoplop-2024-018.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-019.jpg" data-full="images/kho-anh/hoplop-2024-019.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-020.jpg" data-full="images/kho-anh/hoplop-2024-020.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-021.jpg" data-full="images/kho-anh/hoplop-2024-021.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-022.jpg" data-full="images/kho-anh/hoplop-2024-022.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-023.jpg" data-full="images/kho-anh/hoplop-2024-023.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-024.jpg" data-full="images/kho-anh/hoplop-2024-024.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-025.jpg" data-full="images/kho-anh/hoplop-2024-025.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-026.jpg" data-full="images/kho-anh/hoplop-2024-026.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-027.jpg" data-full="images/kho-anh/hoplop-2024-027.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-028.jpg" data-full="images/kho-anh/hoplop-2024-028.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-029.jpg" data-full="images/kho-anh/hoplop-2024-029.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-030.jpg" data-full="images/kho-anh/hoplop-2024-030.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-031.jpg" data-full="images/kho-anh/hoplop-2024-031.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-032.jpg" data-full="images/kho-anh/hoplop-2024-032.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-033.jpg" data-full="images/kho-anh/hoplop-2024-033.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-034.jpg" data-full="images/kho-anh/hoplop-2024-034.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-035.jpg" data-full="images/kho-anh/hoplop-2024-035.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-036.jpg" data-full="images/kho-anh/hoplop-2024-036.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-037.jpg" data-full="images/kho-anh/hoplop-2024-037.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-038.jpg" data-full="images/kho-anh/hoplop-2024-038.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-039.jpg" data-full="images/kho-anh/hoplop-2024-039.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-040.jpg" data-full="images/kho-anh/hoplop-2024-040.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-041.jpg" data-full="images/kho-anh/hoplop-2024-041.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-042.jpg" data-full="images/kho-anh/hoplop-2024-042.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-043.jpg" data-full="images/kho-anh/hoplop-2024-043.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-044.jpg" data-full="images/kho-anh/hoplop-2024-044.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-045.jpg" data-full="images/kho-anh/hoplop-2024-045.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-046.jpg" data-full="images/kho-anh/hoplop-2024-046.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-047.jpg" data-full="images/kho-anh/hoplop-2024-047.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-048.jpg" data-full="images/kho-anh/hoplop-2024-048.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-049.jpg" data-full="images/kho-anh/hoplop-2024-049.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-050.jpg" data-full="images/kho-anh/hoplop-2024-050.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-051.jpg" data-full="images/kho-anh/hoplop-2024-051.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2024-052.jpg" data-full="images/kho-anh/hoplop-2024-052.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-001.jpg" data-full="images/kho-anh/hoplop-2026-001.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-002.jpg" data-full="images/kho-anh/hoplop-2026-002.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-003.jpg" data-full="images/kho-anh/hoplop-2026-003.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-004.jpg" data-full="images/kho-anh/hoplop-2026-004.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-005.jpg" data-full="images/kho-anh/hoplop-2026-005.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-006.jpg" data-full="images/kho-anh/hoplop-2026-006.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-007.jpg" data-full="images/kho-anh/hoplop-2026-007.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-008.jpg" data-full="images/kho-anh/hoplop-2026-008.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-009.jpg" data-full="images/kho-anh/hoplop-2026-009.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-010.jpg" data-full="images/kho-anh/hoplop-2026-010.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-011.jpg" data-full="images/kho-anh/hoplop-2026-011.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-012.jpg" data-full="images/kho-anh/hoplop-2026-012.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-013.jpg" data-full="images/kho-anh/hoplop-2026-013.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-014.jpg" data-full="images/kho-anh/hoplop-2026-014.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-015.jpg" data-full="images/kho-anh/hoplop-2026-015.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-016.jpg" data-full="images/kho-anh/hoplop-2026-016.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-017.jpg" data-full="images/kho-anh/hoplop-2026-017.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-018.jpg" data-full="images/kho-anh/hoplop-2026-018.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-019.jpg" data-full="images/kho-anh/hoplop-2026-019.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-020.jpg" data-full="images/kho-anh/hoplop-2026-020.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-021.jpg" data-full="images/kho-anh/hoplop-2026-021.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-022.jpg" data-full="images/kho-anh/hoplop-2026-022.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-023.jpg" data-full="images/kho-anh/hoplop-2026-023.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-024.jpg" data-full="images/kho-anh/hoplop-2026-024.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
-    <div class="photo"><img src="images/kho-anh/t/hoplop-2026-025.jpg" data-full="images/kho-anh/hoplop-2026-025.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
   </div>
-
-  <div class="gallery-label" style="margin-top:26px;">🎓 Kỷ niệm 20 năm ra trường</div>
-  <div class="gallery">
-    <div class="photo"><img src="images/kyniem-20nam-1.jpg" width="1000" height="666" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
-    <div class="photo"><img src="images/kyniem-20nam-2.jpg" width="1000" height="666" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
-    <div class="photo"><img src="images/kyniem-20nam-3.jpg" width="1000" height="666" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
   </div>
-
-  <div class="gallery-label" style="margin-top:26px;">📅 Họp lớp thường niên</div>
+  <div class="album" id="album-kyvat" hidden>
+  <p class="album-note">Lưu bút, thiệp, giấy mời — những thứ còn giữ được từ ngày ấy. Bạn nào còn kỷ vật thì gửi thêm nhé!</p>
   <div class="gallery">
-    <div class="photo"><img src="images/kyniem-hoplop-2023.jpg" width="1000" height="750" alt="Họp lớp 2023" loading="lazy"><div class="yr-badge">2023</div></div>
-    <div class="photo"><img src="images/kyniem-hoplop-2024.jpg" width="750" height="1000" alt="Họp lớp 2024" loading="lazy"><div class="yr-badge">2024</div></div>
-    <div class="photo"><img src="images/kyniem-hoplop-2026.jpg" width="562" height="1000" alt="Họp lớp 2026" loading="lazy"><div class="yr-badge">2026</div></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-001.jpg" data-full="images/kho-anh/ky-vat-001.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-002.jpg" data-full="images/kho-anh/ky-vat-002.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-003.jpg" data-full="images/kho-anh/ky-vat-003.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-004.jpg" data-full="images/kho-anh/ky-vat-004.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-005.jpg" data-full="images/kho-anh/ky-vat-005.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-006.jpg" data-full="images/kho-anh/ky-vat-006.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+    <div class="photo"><img src="images/kho-anh/t/ky-vat-007.jpg" data-full="images/kho-anh/ky-vat-007.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
+  </div>
+  </div>
+  <div class="album" id="album-2023" hidden>
+  <div class="gallery">
+    <div class="photo"><img src="images/kyniem-hoplop-2023.jpg" width="400" height="400" alt="Họp lớp 2023" loading="lazy"></div>
+  </div>
   </div>
 </section>
 
@@ -1782,7 +1816,7 @@ document.getElementById('admin-login-btn').addEventListener('click', function(){
 /* ===== Lightbox xem ảnh phóng to ===== */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
-const galleryImgs = Array.from(document.querySelectorAll('.gallery img'));
+let galleryImgs = [];
 let lbIndex = 0;
 function lbShow(i){
   lbIndex = (i + galleryImgs.length) % galleryImgs.length;
@@ -1792,9 +1826,31 @@ function lbShow(i){
   document.getElementById('lb-count').textContent = (lbIndex+1) + ' / ' + galleryImgs.length;
 }
 function lbClose(){ lightbox.classList.remove('open'); }
-galleryImgs.forEach((img, i) => {
-  img.addEventListener('click', function(){ lbShow(i); lightbox.classList.add('open'); });
+document.querySelectorAll('.gallery img').forEach(img => {
+  img.addEventListener('click', function(){
+    const box = img.closest('.album') || img.closest('.gallery');
+    galleryImgs = Array.from(box.querySelectorAll('.gallery img'));
+    lbShow(galleryImgs.indexOf(img)); lightbox.classList.add('open');
+  });
 });
+/* Album theo dịp: chọn chip để xem từng album, mỗi lưới hiện 12 ảnh đầu */
+(function(){
+  const chips = document.querySelectorAll('.album-chip');
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(c => c.classList.toggle('active', c === ch));
+    document.querySelectorAll('.album').forEach(a => a.hidden = (a.id !== 'album-' + ch.dataset.album));
+    ch.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  }));
+  document.querySelectorAll('.album .gallery').forEach(g => {
+    const ps = g.querySelectorAll('.photo'); const LIM = 12;
+    if(ps.length <= LIM + 3) return;
+    ps.forEach((p,i) => { if(i >= LIM) p.classList.add('more'); });
+    const b = document.createElement('button'); b.className = 'more-btn'; b.type = 'button';
+    b.textContent = 'Xem thêm ' + (ps.length - LIM) + ' ảnh ▾';
+    b.addEventListener('click', () => { g.classList.add('show-all'); b.remove(); });
+    g.after(b);
+  });
+})();
 lightbox.addEventListener('click', function(e){
   if(e.target.closest('.lb-prev')){ lbShow(lbIndex-1); return; }
   if(e.target.closest('.lb-next')){ lbShow(lbIndex+1); return; }
