@@ -433,14 +433,14 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   .kv-title{font-family:Georgia,serif;font-size:1.02rem;}
   .kv-tag{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.72rem;color:var(--ink-soft);margin-top:-4px;}
 
-  #kn-player{position:fixed;inset:0;z-index:300;background:rgba(8,7,6,0.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px;}
+  #kn-player{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 0 0;}
   #kn-player[hidden]{display:none;}
-  .kp-close{position:absolute;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,0.14);color:#fff;font-size:1.1rem;cursor:pointer;}
-  .kp-title{position:absolute;top:20px;left:18px;right:70px;color:#fff;font-family:Georgia,serif;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .kp-box{width:min(1100px,100%);}
-  .kp-box video,.kp-box iframe{display:block;width:100%;aspect-ratio:16/9;max-height:80vh;border:0;border-radius:12px;background:#000;}
-  .kp-box.doc{width:auto;}
-  .kp-box.doc video{width:auto;height:min(80vh,760px);aspect-ratio:9/16;}
+  .kp-close{position:absolute;top:8px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,0.16);color:#fff;font-size:1.1rem;cursor:pointer;}
+  .kp-title{position:absolute;top:16px;left:16px;right:64px;color:#fff;font-family:Georgia,serif;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .kp-box{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;}
+  .kp-box video{display:block;width:100%;height:100%;max-height:calc(100dvh - 52px);object-fit:contain;background:#000;border:0;}
+  #kn-player:fullscreen{padding:0;} #kn-player:fullscreen .kp-title{display:none;}
+  #kn-player:fullscreen .kp-box video{max-height:100dvh;}
 
   @media (max-width:700px){
     #kyniem{padding:22px 12px 40px;}
@@ -2057,7 +2057,7 @@ document.querySelectorAll('.gallery img').forEach(img => {
 /* ===== Kỷ niệm: hero trình chiếu, chuyển Ảnh/Video, album, trình phát video ===== */
 (function(){
   const sec = document.getElementById('kyniem'); if(!sec) return;
-  const DRIVE = 'https://drive.google.com/file/d/1bcdMRotD_1GqAAkEGcDpxLSUTmxok4WJ/preview';
+  const FILM = 'videos/phim/phim.m3u8';
 
   // Số liệu
   const nPhotos = sec.querySelectorAll('.album .gallery img').length;
@@ -2106,15 +2106,41 @@ document.querySelectorAll('.gallery img').forEach(img => {
   // Trình phát video
   const pl = document.getElementById('kn-player');
   const box = pl.querySelector('.kp-box');
+  const isPhone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700;
+  let hls = null;
+  function loadHls(){
+    if(window.Hls) return Promise.resolve();
+    return new Promise((ok, no) => { const sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+  }
   function openVideo(src, title, doc){
-    box.className = 'kp-box' + (doc ? ' doc' : '');
-    box.innerHTML = src === 'drive'
-      ? `<iframe src="${DRIVE}" allow="autoplay; fullscreen" allowfullscreen title="Phim kỷ niệm"></iframe>`
-      : `<video src="${src}" controls autoplay playsinline></video>`;
+    if(src === 'drive') src = FILM;
+    box.innerHTML = '';
+    const v = document.createElement('video');
+    v.controls = true; v.autoplay = true; v.setAttribute('playsinline', '');
+    box.appendChild(v);
     pl.querySelector('.kp-title').textContent = title || '';
     pl.hidden = false; document.body.style.overflow = 'hidden';
+    // Điện thoại: tự phóng toàn màn hình, video ngang thì xoay ngang
+    if(isPhone){
+      if(pl.requestFullscreen){
+        pl.requestFullscreen().then(() => { if(!doc && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); }).catch(()=>{});
+      } else {
+        v.removeAttribute('playsinline'); // iPhone: phát là tự toàn màn hình
+      }
+    }
+    if(src.endsWith('.m3u8') && !v.canPlayType('application/vnd.apple.mpegurl')){
+      loadHls().then(() => { hls = new Hls(); hls.loadSource(src); hls.attachMedia(v); v.play().catch(()=>{}); })
+               .catch(() => { box.innerHTML = '<p style="color:#fff;padding:20px;text-align:center">Không tải được phim, anh chị thử lại sau nhé.</p>'; });
+    } else { v.src = src; v.play().catch(()=>{}); }
   }
-  function closeVideo(){ box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = ''; }
+  function closeVideo(){
+    if(hls){ hls.destroy(); hls = null; }
+    box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = '';
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    if(screen.orientation && screen.orientation.unlock) try{ screen.orientation.unlock(); }catch(e){}
+  }
+  document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && !pl.hidden && isPhone) closeVideo(); });
   sec.querySelectorAll('[data-play="drive"]').forEach(b => b.addEventListener('click', () => openVideo('drive', 'Những năm tháng ấy · Phim kỷ niệm')));
   sec.querySelectorAll('.kn-vcard').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.src, b.dataset.title, b.dataset.doc)));
   pl.querySelector('.kp-close').addEventListener('click', closeVideo);
