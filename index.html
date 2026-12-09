@@ -354,6 +354,8 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   .album-sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.8rem;color:var(--wood-dark);font-weight:700;margin:22px 0 12px;}
   .gallery .photo.more{display:none;}
   .gallery.show-all .photo.more{display:block;}
+  .clip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+  .clip-grid .video-wrap{margin-bottom:0;}
   .more-btn{display:block;margin:16px auto 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;padding:9px 18px;border:1px solid var(--margin);
     background:transparent;color:var(--margin);cursor:pointer;border-radius:2px;}
 
@@ -1095,6 +1097,11 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   </div>
   <div class="album" id="album-2026" hidden>
   <p class="album-note">Họp lớp năm 2026 — nhà hàng và hát karaoke.</p>
+  <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/hoplop-2026.jpg">
+      <source src="videos/hoplop-2026.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="gallery">
     <div class="photo"><img src="images/kyniem-hoplop-2026.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2026-001.jpg" data-full="images/kho-anh/hoplop-2026-001.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
@@ -1123,9 +1130,37 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
     <div class="photo"><img src="images/kho-anh/t/hoplop-2026-024.jpg" data-full="images/kho-anh/hoplop-2026-024.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2026-025.jpg" data-full="images/kho-anh/hoplop-2026-025.jpg" width="400" height="400" alt="Họp lớp 2026" loading="lazy"></div>
   </div>
+  <div class="album-sub">🎤 Clip gốc có tiếng · 4 clip</div>
+  <div class="clip-grid">
+    <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-1.jpg">
+      <source src="videos/hoplop-2026-clip-1.mp4" type="video/mp4">
+    </video>
+  </div>
+    <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-2.jpg">
+      <source src="videos/hoplop-2026-clip-2.mp4" type="video/mp4">
+    </video>
+  </div>
+    <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-3.jpg">
+      <source src="videos/hoplop-2026-clip-3.mp4" type="video/mp4">
+    </video>
+  </div>
+    <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/hoplop-2026-clip-4.jpg">
+      <source src="videos/hoplop-2026-clip-4.mp4" type="video/mp4">
+    </video>
+  </div>
+  </div>
   </div>
   <div class="album" id="album-2024" hidden>
   <p class="album-note">Họp lớp năm 2024 — nhà hàng ven hồ và hát karaoke.</p>
+  <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/hoplop-2024.jpg">
+      <source src="videos/hoplop-2024.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="gallery">
     <div class="photo"><img src="images/kyniem-hoplop-2024.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/hoplop-2024-001.jpg" data-full="images/kho-anh/hoplop-2024-001.jpg" width="400" height="400" alt="Họp lớp 2024" loading="lazy"></div>
@@ -1184,6 +1219,11 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   </div>
   <div class="album" id="album-20nam" hidden>
   <p class="album-note">Kỷ niệm 20 năm ra trường — áo dài trắng về thăm trường, chụp lớp học và liên hoan.</p>
+  <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/kyniem-20nam.jpg">
+      <source src="videos/kyniem-20nam.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="gallery">
     <div class="photo"><img src="images/kyniem-20nam-1.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
     <div class="photo"><img src="images/kyniem-20nam-2.jpg" width="400" height="400" alt="Kỷ niệm 20 năm ra trường" loading="lazy"></div>
@@ -1251,6 +1291,11 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   </div>
   <div class="album" id="album-kyvat" hidden>
   <p class="album-note">Lưu bút, thiệp, giấy mời — những thứ còn giữ được từ ngày ấy. Bạn nào còn kỷ vật thì gửi thêm nhé!</p>
+  <div class="video-wrap">
+    <video controls playsinline preload="none" poster="images/poster/ky-vat.jpg">
+      <source src="videos/ky-vat.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="gallery">
     <div class="photo"><img src="images/kho-anh/t/ky-vat-001.jpg" data-full="images/kho-anh/ky-vat-001.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
     <div class="photo"><img src="images/kho-anh/t/ky-vat-002.jpg" data-full="images/kho-anh/ky-vat-002.jpg" width="400" height="400" alt="Kỷ vật ngày xưa" loading="lazy"></div>
