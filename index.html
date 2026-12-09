@@ -1432,29 +1432,29 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
   <div class="kn-pane" id="kn-video" hidden>
     <button type="button" class="kn-feature" data-play="drive">
       <img src="images/poster/phim-ky-niem.jpg" alt="" loading="lazy">
-      <span class="kf-in"><span class="kc-year">Phim kỷ niệm · có nhạc</span><span class="kf-title">Những năm tháng ấy</span><span class="kc-meta">7:50 · kỷ vật, 20 năm, họp lớp 2024 &amp; 2026</span></span>
+      <span class="kf-in"><span class="kc-year">Phim kỷ niệm · có nhạc</span><span class="kf-title">Những năm tháng ấy</span><span class="kc-meta">6:54 · kỷ vật, 20 năm, họp lớp 2024, 2026 &amp; thăm cô</span></span>
       <span class="kv-play big">▶</span>
     </button>
     <div class="kn-h"><h3>Phim từng dịp</h3><span>Có nhạc, dựng từ ảnh</span></div>
     <div class="kn-vgrid">
-      <button class="kn-vcard" type="button" data-src="videos/thamco-2026.mp4?v=2" data-title="Thăm cô Nhung 2026">
-        <span class="kv-thumb"><img src="images/thamco-2026-poster.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:02</span></span>
+      <button class="kn-vcard" type="button" data-src="film" data-start="347.71" data-end="413.90" data-title="Thăm cô Nhung 2026">
+        <span class="kv-thumb"><img src="images/thamco-2026-poster.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:07</span></span>
         <span class="kv-title">Thăm cô Nhung 2026</span><span class="kv-tag">Thăm cô</span>
       </button>
-      <button class="kn-vcard" type="button" data-src="videos/hoplop-2026.mp4" data-title="Họp lớp 2026">
-        <span class="kv-thumb"><img src="images/poster/hoplop-2026.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:07</span></span>
+      <button class="kn-vcard" type="button" data-src="film" data-start="259.11" data-end="347.81" data-title="Họp lớp 2026">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2026.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:30</span></span>
         <span class="kv-title">Họp lớp 2026</span><span class="kv-tag">Họp lớp</span>
       </button>
-      <button class="kn-vcard" type="button" data-src="videos/hoplop-2024.mp4" data-title="Họp lớp 2024">
-        <span class="kv-thumb"><img src="images/poster/hoplop-2024.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:17</span></span>
+      <button class="kn-vcard" type="button" data-src="film" data-start="160.65" data-end="259.21" data-title="Họp lớp 2024">
+        <span class="kv-thumb"><img src="images/poster/hoplop-2024.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:39</span></span>
         <span class="kv-title">Họp lớp 2024</span><span class="kv-tag">Họp lớp</span>
       </button>
-      <button class="kn-vcard" type="button" data-src="videos/kyniem-20nam.mp4" data-title="20 năm ra trường">
-        <span class="kv-thumb"><img src="images/poster/kyniem-20nam.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:33</span></span>
+      <button class="kn-vcard" type="button" data-src="film" data-start="43.25" data-end="160.75" data-title="20 năm ra trường">
+        <span class="kv-thumb"><img src="images/poster/kyniem-20nam.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">1:58</span></span>
         <span class="kv-title">20 năm ra trường</span><span class="kv-tag">Kỷ niệm</span>
       </button>
-      <button class="kn-vcard" type="button" data-src="videos/ky-vat.mp4" data-title="Kỷ vật ngày xưa">
-        <span class="kv-thumb"><img src="images/poster/ky-vat.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">0:29</span></span>
+      <button class="kn-vcard" type="button" data-src="film" data-start="0.00" data-end="43.35" data-title="Kỷ vật ngày xưa">
+        <span class="kv-thumb"><img src="images/poster/ky-vat.jpg" alt="" loading="lazy"><span class="kv-play">▶</span><span class="kv-dur">0:43</span></span>
         <span class="kv-title">Kỷ vật ngày xưa</span><span class="kv-tag">Kỷ vật</span>
       </button>
     </div>
@@ -2106,43 +2106,41 @@ document.querySelectorAll('.gallery img').forEach(img => {
   // Trình phát video
   const pl = document.getElementById('kn-player');
   const box = pl.querySelector('.kp-box');
-  const isPhone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700;
-  let hls = null;
+  // Điện thoại cầm dọc -> phát bản phim dọc (ảnh to rõ, không cần phóng toàn màn hình)
+  const portrait = () => matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth;
+  const filmSrc = () => portrait() ? 'videos/phim-doc/phim.m3u8' : FILM;
+  let hls = null, endAt = null;
   function loadHls(){
     if(window.Hls) return Promise.resolve();
     return new Promise((ok, no) => { const sc = document.createElement('script');
       sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
   }
-  function openVideo(src, title, doc){
-    if(src === 'drive') src = FILM;
+  function openVideo(src, title, startAt, end){
+    if(src === 'drive' || src === 'film') src = filmSrc();
+    startAt = +startAt || 0; endAt = end ? +end : null;
     box.innerHTML = '';
     const v = document.createElement('video');
     v.controls = true; v.autoplay = true; v.setAttribute('playsinline', '');
     box.appendChild(v);
     pl.querySelector('.kp-title').textContent = title || '';
     pl.hidden = false; document.body.style.overflow = 'hidden';
-    // Điện thoại: tự phóng toàn màn hình, video ngang thì xoay ngang
-    if(isPhone){
-      if(pl.requestFullscreen){
-        pl.requestFullscreen().then(() => { if(!doc && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); }).catch(()=>{});
-      } else {
-        v.removeAttribute('playsinline'); // iPhone: phát là tự toàn màn hình
-      }
-    }
+    if(endAt) v.addEventListener('timeupdate', () => {
+      if(endAt && v.currentTime >= endAt){ endAt = null; v.pause(); setTimeout(closeVideo, 700); }
+    });
     if(src.endsWith('.m3u8') && !v.canPlayType('application/vnd.apple.mpegurl')){
-      loadHls().then(() => { hls = new Hls(); hls.loadSource(src); hls.attachMedia(v); v.play().catch(()=>{}); })
+      loadHls().then(() => { hls = new Hls({startPosition: startAt}); hls.loadSource(src); hls.attachMedia(v); v.play().catch(()=>{}); })
                .catch(() => { box.innerHTML = '<p style="color:#fff;padding:20px;text-align:center">Không tải được phim, anh chị thử lại sau nhé.</p>'; });
-    } else { v.src = src; v.play().catch(()=>{}); }
+    } else {
+      if(startAt) v.addEventListener('loadedmetadata', () => { v.currentTime = startAt; }, {once:true});
+      v.src = src; v.play().catch(()=>{});
+    }
   }
   function closeVideo(){
     if(hls){ hls.destroy(); hls = null; }
-    box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = '';
-    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-    if(screen.orientation && screen.orientation.unlock) try{ screen.orientation.unlock(); }catch(e){}
+    endAt = null; box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = '';
   }
-  document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && !pl.hidden && isPhone) closeVideo(); });
   sec.querySelectorAll('[data-play="drive"]').forEach(b => b.addEventListener('click', () => openVideo('drive', 'Những năm tháng ấy · Phim kỷ niệm')));
-  sec.querySelectorAll('.kn-vcard').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.src, b.dataset.title, b.dataset.doc)));
+  sec.querySelectorAll('.kn-vcard').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.src, b.dataset.title, b.dataset.start, b.dataset.end)));
   pl.querySelector('.kp-close').addEventListener('click', closeVideo);
   pl.addEventListener('click', e => { if(e.target === pl) closeVideo(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && !pl.hidden) closeVideo(); });
