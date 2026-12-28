@@ -1567,6 +1567,8 @@ try{ if(localStorage.getItem('lopA-theme')==='dark') document.documentElement.se
 <audio id="bgm" loop preload="none">
   <source src="tinhtho.mp3" type="audio/mpeg">
 </audio>
+<!-- Nhạc cho album ảnh và các mục khác (Trang chủ dùng bài ở trên) -->
+<audio id="bgm-album" src="nhac-album.mp3" loop preload="none"></audio>
 
 <script>
 let data = [];
@@ -1587,6 +1589,7 @@ function showTab(id){
     }
   });
   window.scrollTo(0,0);
+  if(window.bgmTab) window.bgmTab();
 }
 function showSubtab(subId){
   document.querySelectorAll('.subpanel').forEach(p => p.classList.toggle('active', p.id === 'sub-'+subId));
@@ -2372,7 +2375,7 @@ document.getElementById('admin-login-btn').addEventListener('click', function(){
     pl.hidden = false; document.body.style.overflow = 'hidden';
     play(0);
   }
-  function closeVideo(){ box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = ''; }
+  function closeVideo(){ box.innerHTML = ''; pl.hidden = true; document.body.style.overflow = ''; if(window.bgmBack) window.bgmBack(); }
   sec.querySelectorAll('[data-play="drive"]').forEach(b => b.addEventListener('click', () => openVideo('drive', 'Những năm tháng ấy · Phim kỷ niệm')));
   sec.querySelectorAll('.kn-vcard').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.src, b.dataset.title)));
   pl.querySelector('.kp-close').addEventListener('click', closeVideo);
@@ -2463,43 +2466,70 @@ themeBtn.addEventListener('click', function(){
   applyTheme(next);
 });
 
-/* ===== Nhạc nền ===== */
-const bgm = document.getElementById('bgm');
-const musicBtn = document.getElementById('musicToggle');
-let playing = false;
-musicBtn.addEventListener('click', function(){
-  if(!bgm.querySelector('source') || !bgm.querySelector('source').getAttribute('src')){
-    musicBtn.textContent = '⚠️';
-    setTimeout(()=>musicBtn.textContent = playing ? '⏸' : '♪', 1200);
-    return;
+/* ===== Nhạc nền =====
+   Trang chủ: "Tình thơ" (bấm ♪ mới phát). Album ảnh và các mục khác: nhac-album.mp3, tự phát khi bạn chạm vào.
+   Đang xem video thì nhạc nhường, đóng video nhạc phát tiếp. Bạn bấm tắt thì tắt hẳn tới lần mở trang sau. */
+(function(){
+  const home = document.getElementById('bgm'), album = document.getElementById('bgm-album');
+  const btn = document.getElementById('musicToggle');
+  let on = false, held = false, muted = false;     // đang phát / đang nhường video / bạn đã bấm tắt
+  try{ muted = sessionStorage.getItem('lopA-tatnhac') === '1'; }catch(e){}
+  const activeId = () => { const s = tabs.find(t => document.getElementById(t).classList.contains('active')); return s || 'trangchu'; };
+  const pick = () => activeId() === 'trangchu' ? home : album;
+  const draw = () => { btn.textContent = on ? '⏸' : '♪'; };
+  const fades = new Map();
+  function fade(a, to, ms, done){
+    clearInterval(fades.get(a));
+    const from = a.volume, t0 = performance.now();
+    fades.set(a, setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      a.volume = from + (to - from) * k;
+      if(k === 1){ clearInterval(fades.get(a)); if(done) done(); }
+    }, 40));
   }
-  if(playing){ bgm.pause(); musicBtn.textContent='♪'; }
-  else { bgm.play().catch(()=>{}); musicBtn.textContent='⏸'; }
-  playing = !playing;
-});
+  function hush(a, ms){ if(!a.paused) fade(a, 0, ms || 500, () => a.pause()); }
+  function start(){
+    const a = pick(); hush(a === home ? album : home);
+    if(a.paused) a.volume = 0;
+    on = true; draw(); fade(a, 1, 900);
+    const p = a.play();
+    if(p) p.catch(e => {                           // trình duyệt chưa cho phát: chờ lần chạm kế tiếp
+      if(e.name === 'AbortError') return;
+      on = false; draw();
+    });
+  }
+  function stop(ms){ on = false; draw(); hush(home, ms); hush(album, ms); }
+  const videoOn = () => !document.getElementById('kn-player').hidden || Array.from(document.querySelectorAll('video')).some(v => !v.paused && !v.ended);
 
-/* ===== Chỉ một nguồn âm thanh: bật video nào thì dừng nhạc nền + video khác ===== */
-let bgmResumeAfterVideo = false;
-document.querySelectorAll('video').forEach(v => {
-  v.addEventListener('play', () => {
-    document.querySelectorAll('video').forEach(o => { if(o !== v && !o.paused) o.pause(); });
-    if(playing){
-      bgm.pause(); playing = false; musicBtn.textContent = '♪';
-      bgmResumeAfterVideo = true;
-    }
+  btn.addEventListener('click', () => {
+    held = false; muted = on;
+    try{ sessionStorage.setItem('lopA-tatnhac', muted ? '1' : '0'); }catch(e){}
+    if(on) stop(); else { document.querySelectorAll('video').forEach(v => v.pause()); start(); }
   });
-  v.addEventListener('ended', () => {
-    // xem hết video thì nhạc nền tự bật lại (nếu trước đó đang bật)
-    if(bgmResumeAfterVideo && ![...document.querySelectorAll('video')].some(o => !o.paused)){
-      bgm.play().catch(()=>{}); playing = true; musicBtn.textContent = '⏸';
-      bgmResumeAfterVideo = false;
-    }
+  // Chạm vào mục nào chưa có nhạc (mở album, chuyển mục...) thì nhạc bắt đầu
+  document.addEventListener('click', e => {
+    if(on || muted || held || btn.contains(e.target) || document.body.classList.contains('locked')) return;
+    const id = activeId();
+    if(id === 'trangchu' || id === 'quantri' || videoOn()) return;
+    start();
   });
-});
-// Bật nhạc nền thì dừng mọi video đang chạy
-musicBtn.addEventListener('click', () => {
-  if(playing){ document.querySelectorAll('video').forEach(o => o.pause()); bgmResumeAfterVideo = false; }
-});
+  // Đang phát mà đổi mục: chuyển sang bài của mục đó
+  window.bgmTab = () => { if(on && pick().paused) start(); };
+
+  document.addEventListener('play', e => {         // bật video nào thì dừng nhạc nền + video khác
+    if(e.target.tagName !== 'VIDEO') return;
+    document.querySelectorAll('video').forEach(o => { if(o !== e.target && !o.paused) o.pause(); });
+    if(on){ stop(200); held = true; }
+  }, true);
+  window.bgmBack = () => { if(held && !videoOn()){ held = false; start(); } };
+  document.addEventListener('ended', e => { if(e.target.tagName === 'VIDEO') window.bgmBack(); }, true);
+
+  let napped = false;                              // tắt màn hình / sang ứng dụng khác thì nhạc nghỉ
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){ if(on){ napped = true; clearInterval(fades.get(home)); clearInterval(fades.get(album)); home.pause(); album.pause(); } }
+    else if(napped){ napped = false; if(on) start(); }
+  });
+})();
 
 /* ===================== TÍNH NĂNG v2 =====================
    Bộ xử lý riêng (Apps Script v2). Chưa có địa chỉ thì các tính năng mới tự tạm ẩn/báo "sắp mở". */
